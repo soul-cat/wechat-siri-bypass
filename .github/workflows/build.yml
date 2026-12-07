@@ -9,9 +9,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile
         run: xcrun -sdk iphoneos clang -arch arm64 -dynamiclib -framework Foundation -miphoneos-version-min=14.0 bypass.m -o bypass.dylib
+      - name: Sign with ldid (ad-hoc)
+        run: |
+          brew install ldid
+          ldid -S bypass.dylib
+          ldid -d bypass.dylib || true
       - name: Upload dylib
         uses: actions/upload-artifact@v4
         with:
           name: bypass-dylib
           path: bypass.dylib
-
