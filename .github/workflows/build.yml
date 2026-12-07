@@ -8,9 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Compile
-        run: clang -dynamiclib -framework Foundation -arch arm64 bypass.m -o bypass.dylib
+        run: xcrun -sdk iphoneos clang -arch arm64 -dynamiclib -framework Foundation -miphoneos-version-min=14.0 bypass.m -o bypass.dylib
       - name: Upload dylib
         uses: actions/upload-artifact@v4
         with:
           name: bypass-dylib
           path: bypass.dylib
+
